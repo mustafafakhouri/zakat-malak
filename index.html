@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>زكاة مالك | Zakat Malak</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1F3A5F">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="زكاة مالك">
+<link rel="apple-touch-icon" href="icons/apple-touch-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<style>
+  :root{
+    --navy:#1F3A5F; --navy2:#2d5280; --gold:#B88A2E; --gold-soft:#e8c87a;
+    --bg:#f4f6fa; --card:#ffffff; --ink:#20303f; --muted:#6b7a8d; --line:#e3e9f1;
+    --ok-bg:#e8f6ee; --shadow:0 10px 30px rgba(31,58,95,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Tajawal',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;text-align:start}
+  .wrap{max-width:880px;margin:0 auto;padding:0 16px 80px}
+  header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:22px 0 58px;position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;inset-inline-start:-60px;top:-60px;width:220px;height:220px;background:radial-gradient(circle,rgba(184,138,46,.25),transparent 70%)}
+  .hwrap{max-width:880px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+  .toprow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,var(--gold),var(--gold-soft));display:grid;place-items:center;font-size:24px;box-shadow:0 6px 16px rgba(184,138,46,.4)}
+  h1{font-size:25px;font-weight:800;letter-spacing:-.3px}
+  .sub{color:#c9d6e8;font-size:13px;margin-top:2px}
+  .lang{display:inline-flex;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:11px;padding:3px;gap:2px}
+  .lang button{border:0;background:transparent;color:#dfe8f3;font-family:inherit;font-weight:800;font-size:13px;padding:6px 13px;border-radius:8px;cursor:pointer}
+  .lang button.on{background:#fff;color:var(--navy)}
+  .badge{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:12px;font-weight:700;padding:3px 11px;border-radius:999px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);margin-top:18px}
+  .card.lift{margin-top:-34px;position:relative;z-index:2}
+  .card h2{font-size:17px;color:var(--navy);display:flex;align-items:center;gap:9px;margin-bottom:4px}
+  .card h2 .ic{width:28px;height:28px;border-radius:9px;background:#eef3fa;display:grid;place-items:center;font-size:15px}
+  .hint{color:var(--muted);font-size:13px;margin-bottom:16px}
+  .toolbar{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-bottom:4px}
+  .nisab{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-top:14px}
+  .field{flex:1;min-width:150px}
+  label{display:block;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:6px}
+  .in{position:relative}
+  input[type=number],select{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;font-family:inherit;font-size:15px;font-weight:700;color:var(--ink);background:#fcfdff;transition:.15s}
+  input[type=number]:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,138,46,.15)}
+  input[type=date]{width:100%;padding:10px 13px;border:1.5px solid var(--line);border-radius:12px;font-family:inherit;font-size:14px;background:#fcfdff}
+  .unit{position:absolute;inset-inline-start:12px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--muted);font-weight:700;pointer-events:none}
+  input.hasunit{padding-inline-start:52px}
+  .nisab-out{background:#eef3fa;border-radius:12px;padding:10px 14px;font-weight:700;color:var(--navy);font-size:14px;min-width:170px;text-align:center}
+  .nisab-out b{display:block;font-size:19px;color:var(--gold);margin-top:2px}
+  .seg{display:inline-flex;background:#eef3fa;border-radius:11px;padding:3px;gap:3px}
+  .seg button{border:0;background:transparent;font-family:inherit;font-weight:700;font-size:13px;color:var(--muted);padding:7px 14px;border-radius:9px;cursor:pointer}
+  .seg button.on{background:#fff;color:var(--navy);box-shadow:0 2px 6px rgba(31,58,95,.12)}
+  .row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+  .row:last-child{border-bottom:0}
+  .row .meta{flex:1}
+  .row .name{font-weight:700;font-size:15px}
+  .row .desc{font-size:12px;color:var(--muted)}
+  .row .inp{width:150px}
+  .row .val{width:130px;text-align:end;font-size:13px;color:var(--muted);font-weight:700}
+  .section-sub{font-size:13px;font-weight:800;color:var(--gold);margin:6px 0 2px}
+  .result{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border:0}
+  .result h2{color:#fff}.result h2 .ic{background:rgba(255,255,255,.15)}
+  .rbig{font-size:44px;font-weight:800;margin:6px 0 2px;letter-spacing:-1px}
+  .rbig span{font-size:20px;font-weight:700;color:var(--gold-soft)}
+  .status{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;font-weight:700;font-size:13px;margin-top:6px}
+  .status.ok{background:rgba(232,246,238,.15);color:#bfe9ce;border:1px solid rgba(191,233,206,.35)}
+  .status.no{background:rgba(253,242,224,.12);color:#f2cd8e;border:1px solid rgba(242,205,142,.35)}
+  .breakdown{margin-top:16px;background:rgba(255,255,255,.07);border-radius:14px;padding:4px 16px}
+  .bd{display:flex;justify-content:space-between;padding:9px 0;font-size:14px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .bd:last-child{border-bottom:0}.bd.total{font-weight:800;color:var(--gold-soft)}.bd .m{color:#c9d6e8}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+  .btn{flex:1;min-width:160px;border:0;border-radius:13px;padding:14px;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:.15s}
+  .btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-soft));color:#3a2a06}
+  .btn-gold:hover{filter:brightness(1.05);transform:translateY(-1px)}
+  .btn-ghost{background:#eef3fa;color:var(--navy)}.btn-ghost:hover{background:#e2eaf5}
+  .hawl-out{margin-top:12px;background:#fdf2e0;color:#9a5b00;border-radius:12px;padding:12px 14px;font-size:14px;font-weight:700;display:none}
+  .hawl-out.show{display:block}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .chip{background:#eef3fa;color:var(--navy);font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px}
+  .ov{position:fixed;inset:0;background:rgba(20,30,45,.55);display:none;place-items:center;z-index:50;padding:20px}
+  .ov.show{display:grid}
+  .modal{background:#fff;border-radius:20px;padding:28px;max-width:400px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+  .modal .big{font-size:40px;margin-bottom:8px}
+  .modal h3{color:var(--navy);font-size:19px;margin-bottom:8px}
+  .modal p{color:var(--muted);font-size:14px;margin-bottom:18px}
+  footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:30px;line-height:1.9}
+  .disc{background:#fdf2e0;border:1px solid #f0dcb4;color:#7a5600;border-radius:14px;padding:12px 16px;font-size:12.5px;margin-top:18px}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <div class="toprow">
+      <div class="brand">
+        <div class="logo">🕌</div>
+        <div>
+          <h1 id="appName">زكاة مالك</h1>
+          <div class="sub" data-i18n="tagline"></div>
+        </div>
+      </div>
+      <span class="lang">
+        <button id="laAr" class="on" onclick="setLang('ar')">ع</button>
+        <button id="laEn" onclick="setLang('en')">EN</button>
+      </span>
+    </div>
+    <span class="badge" data-i18n="badge"></span>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="card lift">
+    <h2><span class="ic">⚖️</span> <span data-i18n="nisabTitle"></span></h2>
+    <p class="hint" data-i18n="nisabHint"></p>
+    <div class="toolbar">
+      <div class="field" style="flex:0 0 auto;min-width:0">
+        <label data-i18n="currencyLbl"></label>
+        <select id="cur" onchange="changeCur()"></select>
+      </div>
+      <div style="flex:1"></div>
+      <div class="field" style="flex:0 0 auto;min-width:0">
+        <label data-i18n="basisLbl"></label>
+        <span class="seg">
+          <button id="bGold" class="on" onclick="setBasis('gold')" data-i18n="basisGold"></button>
+          <button id="bSilver" onclick="setBasis('silver')" data-i18n="basisSilver"></button>
+        </span>
+      </div>
+    </div>
+    <div class="nisab">
+      <div class="field">
+        <label id="priceLbl"></label>
+        <div class="in"><span class="unit cur-u"></span><input type="number" id="price" class="hasunit" step="0.01" oninput="calc()"></div>
+      </div>
+      <div class="field" style="flex:0 0 auto">
+        <label data-i18n="weightLbl"></label>
+        <div class="in"><span class="unit gram-u"></span><input type="number" id="weight" class="hasunit" value="85" step="1" oninput="calc()" style="width:130px"></div>
+      </div>
+      <div class="nisab-out"><span data-i18n="nisabOut"></span><b id="nisabVal">—</b></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="ic">💰</span> <span data-i18n="assetsTitle"></span></h2>
+    <p class="hint" data-i18n="assetsHint"></p>
+    <div class="section-sub" data-i18n="secCash"></div>
+    <div class="row"><div class="meta"><div class="name" data-i18n="cashName"></div><div class="desc" data-i18n="cashDesc"></div></div>
+      <div class="inp"><div class="in"><span class="unit cur-u"></span><input type="number" class="hasunit" id="cash" value="0" oninput="calc()"></div></div></div>
+    <div class="section-sub" data-i18n="secMetals"></div>
+    <div class="row"><div class="meta"><div class="name" data-i18n="goldName"></div><div class="desc" data-i18n="goldDesc"></div></div>
+      <div class="inp"><div class="in"><span class="unit gram-u"></span><input type="number" class="hasunit" id="goldG" value="0" oninput="calc()"></div></div>
+      <div class="val" id="goldVal">—</div></div>
+    <div class="row"><div class="meta"><div class="name" data-i18n="silverName"></div><div class="desc" data-i18n="silverDesc"></div></div>
+      <div class="inp"><div class="in"><span class="unit gram-u"></span><input type="number" class="hasunit" id="silverG" value="0" oninput="calc()"></div></div>
+      <div class="val" id="silverVal">—</div></div>
+    <div class="section-sub" data-i18n="secInvest"></div>
+    <div class="row"><div class="meta"><div class="name" data-i18n="stocksName"></div><div class="desc" data-i18n="stocksDesc"></div></div>
+      <div class="inp"><div class="in"><span class="unit cur-u"></span><input type="number" class="hasunit" id="stocks" value="0" oninput="calc()"></div></div></div>
+    <div class="row"><div class="meta"><div class="name" data-i18n="tradeName"></div><div class="desc" data-i18n="tradeDesc"></div></div>
+      <div class="inp"><div class="in"><span class="unit cur-u"></span><input type="number" class="hasunit" id="trade" value="0" oninput="calc()"></div></div></div>
+    <div class="row"><div class="meta"><div class="name" data-i18n="debtsOwedName"></div><div class="desc" data-i18n="debtsOwedDesc"></div></div>
+      <div class="inp"><div class="in"><span class="unit cur-u"></span><input type="number" class="hasunit" id="debtsOwed" value="0" oninput="calc()"></div></div></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="ic">➖</span> <span data-i18n="liabTitle"></span></h2>
+    <p class="hint" data-i18n="liabHint"></p>
+    <div class="row"><div class="meta"><div class="name" data-i18n="liabName"></div><div class="desc" data-i18n="liabDesc"></div></div>
+      <div class="inp"><div class="in"><span class="unit cur-u"></span><input type="number" class="hasunit" id="liab" value="0" oninput="calc()"></div></div></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="ic">📅</span> <span data-i18n="hawlTitle"></span></h2>
+    <p class="hint" data-i18n="hawlHint"></p>
+    <div class="field" style="max-width:260px"><label data-i18n="hawlDateLbl"></label><input type="date" id="hawlDate" oninput="calc()"></div>
+    <div class="hawl-out" id="hawlOut"></div>
+  </div>
+
+  <div class="card result">
+    <h2><span class="ic">✅</span> <span data-i18n="resultTitle"></span></h2>
+    <div class="rbig" id="zakat">0 <span class="cur-u"></span></div>
+    <span class="status no" id="status"></span>
+    <div class="breakdown" id="bd"></div>
+    <div class="actions">
+      <button class="btn btn-gold" onclick="payModal()" data-i18n="payBtn"></button>
+      <button class="btn btn-ghost" id="copyBtn" onclick="copySummary()" data-i18n="copyBtn"></button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="ic">🤲</span> <span data-i18n="masarifTitle"></span></h2>
+    <p class="hint" data-i18n="masarifHint"></p>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div class="disc" data-i18n="disc"></div>
+  <footer data-i18n="footer"></footer>
+</div>
+
+<div class="ov" id="ov" onclick="if(event.target.id==='ov')closeModal()">
+  <div class="modal">
+    <div class="big">💳</div>
+    <h3 data-i18n="modalTitle"></h3>
+    <p data-i18n="modalText"></p>
+    <button class="btn btn-gold" style="width:100%" onclick="closeModal()" data-i18n="modalBtn"></button>
+  </div>
+</div>
+
+<script>
+  // ---- currencies: gold/silver price per gram (24K) are editable approximate defaults ----
+  var CUR={
+    JOD:{ar:"دينار أردني",en:"Jordanian Dinar",sym:"د.أ",symEn:"JOD",gold:83.45,silver:1.05},
+    SAR:{ar:"ريال سعودي",en:"Saudi Riyal",sym:"ر.س",symEn:"SAR",gold:441,silver:5.55},
+    AED:{ar:"درهم إماراتي",en:"UAE Dirham",sym:"د.إ",symEn:"AED",gold:432,silver:5.44},
+    USD:{ar:"دولار أمريكي",en:"US Dollar",sym:"$",symEn:"$",gold:117.7,silver:1.48},
+    EUR:{ar:"يورو",en:"Euro",sym:"€",symEn:"€",gold:108.5,silver:1.37},
+    EGP:{ar:"جنيه مصري",en:"Egyptian Pound",sym:"ج.م",symEn:"EGP",gold:5650,silver:71},
+    KWD:{ar:"دينار كويتي",en:"Kuwaiti Dinar",sym:"د.ك",symEn:"KWD",gold:36.1,silver:0.455},
+    QAR:{ar:"ريال قطري",en:"Qatari Riyal",sym:"ر.ق",symEn:"QAR",gold:428,silver:5.39},
+    GBP:{ar:"جنيه إسترليني",en:"British Pound",sym:"£",symEn:"£",gold:93,silver:1.17},
+    TRY:{ar:"ليرة تركية",en:"Turkish Lira",sym:"₺",symEn:"₺",gold:4000,silver:50}
+  };
+  var T={
+    ar:{tagline:"مساعدك الذكي لحساب الزكاة — مبني على بنية GateToPay",badge:"نموذج أولي (MVP) — للعرض والاختبار",
+      currencyLbl:"العملة",basisLbl:"أساس النصاب",basisGold:"ذهب (85غ)",basisSilver:"فضة (595غ)",
+      nisabTitle:"النصاب وأساس الحساب",nisabHint:"النصاب هو الحد الأدنى الذي تجب عنده الزكاة. يُحسب بقيمة الذهب أو الفضة. عدّل السعر إن تغيّر.",
+      priceGold:"سعر غرام الذهب (عيار 24)",priceSilver:"سعر غرام الفضة",weightLbl:"وزن النصاب",nisabOut:"قيمة النصاب الآن",gram:"غرام",
+      assetsTitle:"أموالك الخاضعة للزكاة",assetsHint:"أدخل ما تملكه مما مضى عليه حول (سنة). الذهب والفضة أدخلهما بالغرام ويُقوّمان تلقائياً.",
+      secCash:"النقد والأرصدة",cashName:"نقد + حسابات + محفظة",cashDesc:"كل ما لديك من سيولة",
+      secMetals:"المعادن الثمينة",goldName:"ذهب",goldDesc:"بالغرام — عيار 24",silverName:"فضة",silverDesc:"بالغرام",
+      secInvest:"الاستثمار والتجارة",stocksName:"أسهم واستثمارات",stocksDesc:"القيمة السوقية الحالية",tradeName:"عروض تجارة",tradeDesc:"قيمة البضاعة المعدّة للبيع",debtsOwedName:"ديون مرجوّة لك",debtsOwedDesc:"قروض تتوقع استردادها",
+      liabTitle:"الالتزامات (تُخصم)",liabHint:"الديون الحالّة المستحقة عليك الآن تُخصم من وعاء الزكاة.",liabName:"ديون مستحقة عليك",liabDesc:"أقساط/مستحقات حالّة",
+      hawlTitle:"تتبّع الحول",hawlHint:"تاريخ بلوغ مالك النصاب. في النسخة المرتبطة بالمحفظة سيُرصد تلقائياً ونذكّرك عند اكتمال الحول.",hawlDateLbl:"تاريخ بداية الحول",
+      resultTitle:"زكاتك المستحقة",payBtn:"💳 ادفع عبر محفظة GateToPay",copyBtn:"🧾 انسخ ملخّص الزكاة",copied:"✓ تم النسخ",copyFail:"تعذّر النسخ",
+      bdAssets:"إجمالي الأصول",bdLiab:"− الالتزامات",bdNet:"= الوعاء الصافي",bdNisab:"قيمة النصاب",bdZakat:"الزكاة المستحقة (2.5%)",
+      above:"✓ مالك بلغ النصاب — الزكاة واجبة (2.5%)",below:"مالك دون النصاب — لا زكاة حالياً ({x} للنصاب)",
+      hawlFuture:"📌 يكتمل الحول تقريباً في {d} (بعد {n} يوماً) — سنذكّرك حينها.",hawlDue:"📌 اكتمل الحول في {d} — زكاتك مستحقة الآن.",
+      masarifTitle:"مصارف الزكاة الثمانية",masarifHint:"تُصرف الزكاة في ثمانية مصارف حدّدها القرآن (التوبة: 60):",
+      chips:["الفقراء","المساكين","العاملون عليها","المؤلّفة قلوبهم","في الرقاب","الغارمون","في سبيل الله","ابن السبيل"],
+      disc:"⚠️ تنبيه: هذا نموذج أولي للعرض والاختبار، والحسابات تقديرية على المذهب الجمهوري (2.5% حولاً قمرياً). أسعار الذهب/الفضة افتراضية قابلة للتعديل. زرّ الدفع تجريبي ولا يُجري معاملة حقيقية. للحالات الخاصة يُرجع لأهل العلم.",
+      footer:"زكاة مالك — نموذج أولي · 2026",modalTitle:"الدفع عبر المحفظة — قريباً",modalText:"في النسخة المرتبطة ببنية GateToPay ستدفع زكاتك بنقرة واحدة لجهة خيرية موثوقة مع إيصال رقمي فوري. هذه الميزة معطّلة في النموذج الأولي.",modalBtn:"فهمت",
+      summary:"ملخّص زكاة مالك"},
+    en:{tagline:"Your smart Zakat assistant — built on GateToPay infrastructure",badge:"Prototype (MVP) — for demo & testing",
+      currencyLbl:"Currency",basisLbl:"Nisab basis",basisGold:"Gold (85g)",basisSilver:"Silver (595g)",
+      nisabTitle:"Nisab & calculation basis",nisabHint:"Nisab is the minimum threshold at which Zakat becomes due. It is based on the value of gold or silver. Adjust the price if it changed.",
+      priceGold:"Gold price per gram (24K)",priceSilver:"Silver price per gram",weightLbl:"Nisab weight",nisabOut:"Nisab value now",gram:"gram",
+      assetsTitle:"Your zakatable wealth",assetsHint:"Enter what you own that has completed a full year (hawl). Enter gold and silver in grams; they are valued automatically.",
+      secCash:"Cash & balances",cashName:"Cash + accounts + wallet",cashDesc:"All your liquid funds",
+      secMetals:"Precious metals",goldName:"Gold",goldDesc:"in grams — 24K",silverName:"Silver",silverDesc:"in grams",
+      secInvest:"Investment & trade",stocksName:"Stocks & investments",stocksDesc:"Current market value",tradeName:"Trade goods",tradeDesc:"Value of goods held for sale",debtsOwedName:"Debts owed to you",debtsOwedDesc:"Loans you expect back",
+      liabTitle:"Liabilities (deducted)",liabHint:"Debts currently due from you are deducted from the zakatable base.",liabName:"Debts due from you",liabDesc:"Due installments/dues",
+      hawlTitle:"Hawl tracking",hawlHint:"The date your wealth reached nisab. In the wallet-linked version this is tracked automatically and we remind you when the year completes.",hawlDateLbl:"Hawl start date",
+      resultTitle:"Your Zakat due",payBtn:"💳 Pay via GateToPay wallet",copyBtn:"🧾 Copy Zakat summary",copied:"✓ Copied",copyFail:"Copy failed",
+      bdAssets:"Total assets",bdLiab:"− Liabilities",bdNet:"= Net base",bdNisab:"Nisab value",bdZakat:"Zakat due (2.5%)",
+      above:"✓ Your wealth reached nisab — Zakat is due (2.5%)",below:"Below nisab — no Zakat now ({x} to reach nisab)",
+      hawlFuture:"📌 The year completes around {d} (in {n} days) — we'll remind you then.",hawlDue:"📌 The year completed on {d} — your Zakat is due now.",
+      masarifTitle:"The eight categories of Zakat",masarifHint:"Zakat is distributed among eight categories defined in the Quran (At-Tawbah: 60):",
+      chips:["The poor","The needy","Its collectors","Reconciled hearts","Freeing captives","The debt-ridden","In God's cause","The wayfarer"],
+      disc:"⚠️ Note: This is a prototype for demo & testing. Calculations are estimates on the majority view (2.5%, lunar year). Gold/silver prices are editable defaults. The pay button is a demo and performs no real transaction. For special cases, consult a scholar.",
+      footer:"Zakat Malak — Prototype · 2026",modalTitle:"Wallet payment — coming soon",modalText:"In the GateToPay-linked version you'll pay your Zakat in one tap to a trusted charity with an instant digital receipt. This feature is disabled in the prototype.",modalBtn:"Got it",
+      summary:"Zakat Malak summary"}
+  };
+
+  var L='ar', basis='gold', code='JOD';
+
+  function n(id){var v=parseFloat(document.getElementById(id).value);return isNaN(v)?0:v;}
+  function fmt(x){return x.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:2});}
+  function sym(){return L==='ar'?CUR[code].sym:CUR[code].symEn;}
+  function money(x){return fmt(x)+' '+sym();}
+
+  function fillCur(){
+    var s=document.getElementById('cur');s.innerHTML='';
+    for(var k in CUR){var o=document.createElement('option');o.value=k;o.textContent=k+' — '+(L==='ar'?CUR[k].ar:CUR[k].en);if(k===code)o.selected=true;s.appendChild(o);}
+  }
+
+  function applyLang(){
+    document.documentElement.lang=L;document.documentElement.dir=(L==='ar'?'rtl':'ltr');
+    document.getElementById('appName').textContent = L==='ar'?'زكاة مالك':'Zakat Malak';
+    document.getElementById('laAr').classList.toggle('on',L==='ar');
+    document.getElementById('laEn').classList.toggle('on',L==='en');
+    var t=T[L];
+    document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(t[k]!=null)el.textContent=t[k];});
+    document.getElementById('bGold').textContent=t.basisGold;
+    document.getElementById('bSilver').textContent=t.basisSilver;
+    document.getElementById('priceLbl').textContent = basis==='gold'?t.priceGold:t.priceSilver;
+    document.querySelectorAll('.gram-u').forEach(function(e){e.textContent=t.gram;});
+    // chips
+    var c=document.getElementById('chips');c.innerHTML='';
+    t.chips.forEach(function(x){var s=document.createElement('span');s.className='chip';s.textContent=x;c.appendChild(s);});
+    fillCur();
+    calc();
+  }
+
+  function setLang(l){L=l;applyLang();}
+
+  function changeCur(){
+    code=document.getElementById('cur').value;
+    document.getElementById('price').value = (basis==='gold'?CUR[code].gold:CUR[code].silver);
+    calc();
+  }
+
+  function setBasis(b){
+    basis=b;
+    document.getElementById('bGold').classList.toggle('on',b==='gold');
+    document.getElementById('bSilver').classList.toggle('on',b==='silver');
+    document.getElementById('priceLbl').textContent = (b==='gold'?T[L].priceGold:T[L].priceSilver);
+    document.getElementById('weight').value = (b==='gold'?85:595);
+    document.getElementById('price').value = (b==='gold'?CUR[code].gold:CUR[code].silver);
+    calc();
+  }
+
+  function calc(){
+    document.querySelectorAll('.cur-u').forEach(function(e){e.textContent=sym();});
+    var price=n('price'), weight=n('weight');
+    var nisab=price*weight;
+    document.getElementById('nisabVal').textContent=money(nisab);
+
+    var goldP=(basis==='gold')?price:CUR[code].gold;
+    var silverP=(basis==='silver')?price:CUR[code].silver;
+    var goldVal=n('goldG')*goldP, silverVal=n('silverG')*silverP;
+    document.getElementById('goldVal').textContent=money(goldVal);
+    document.getElementById('silverVal').textContent=money(silverVal);
+
+    var assets=n('cash')+goldVal+silverVal+n('stocks')+n('trade')+n('debtsOwed');
+    var net=Math.max(0,assets-n('liab'));
+    var due=net>=nisab?net*0.025:0;
+    var t=T[L];
+
+    document.getElementById('zakat').innerHTML=fmt(due)+' <span class="cur-u">'+sym()+'</span>';
+    var st=document.getElementById('status');
+    if(net>=nisab){st.className='status ok';st.textContent=t.above;}
+    else{st.className='status no';st.textContent=t.below.replace('{x}',money(nisab-net));}
+
+    document.getElementById('bd').innerHTML=
+      bdrow(t.bdAssets,assets)+bdrow(t.bdLiab,n('liab'))+bdrow(t.bdNet,net)+bdrow(t.bdNisab,nisab)+
+      '<div class="bd total"><span>'+t.bdZakat+'</span><span>'+money(due)+'</span></div>';
+
+    var hd=document.getElementById('hawlDate').value, out=document.getElementById('hawlOut');
+    if(hd){
+      var start=new Date(hd), next=new Date(start.getTime()+354*86400000), today=new Date();today.setHours(0,0,0,0);
+      var days=Math.ceil((next-today)/86400000);
+      var loc=L==='ar'?'ar-EG-u-nu-latn':'en-GB';
+      var d=next.toLocaleDateString(loc,{year:'numeric',month:'long',day:'numeric'});
+      out.textContent=(days>0?t.hawlFuture:t.hawlDue).replace('{d}',d).replace('{n}',days);
+      out.classList.add('show');
+    } else out.classList.remove('show');
+    save();
+  }
+  function bdrow(l,v){return '<div class="bd"><span class="m">'+l+'</span><span>'+money(v)+'</span></div>';}
+
+  function copySummary(){
+    var t=T[L], bd=document.querySelectorAll('#bd .bd span');
+    var txt=t.summary+'\n— '+t.bdNet+': '+bd[5].textContent+'\n— '+t.bdNisab+': '+document.getElementById('nisabVal').textContent+'\n— '+t.bdZakat+': '+document.getElementById('zakat').textContent;
+    var btn=document.getElementById('copyBtn');
+    try{navigator.clipboard.writeText(txt).then(function(){btn.textContent=t.copied;setTimeout(function(){btn.textContent=t.copyBtn;},1600);},function(){btn.textContent=t.copyFail;});}
+    catch(e){btn.textContent=t.copyFail;}
+  }
+  function payModal(){document.getElementById('ov').classList.add('show');}
+  function closeModal(){document.getElementById('ov').classList.remove('show');}
+
+  var F=['price','weight','cash','goldG','silverG','stocks','trade','debtsOwed','liab','hawlDate'];
+  function save(){try{var o={L:L,basis:basis,code:code};F.forEach(function(f){o[f]=document.getElementById(f).value;});localStorage.setItem('zm2',JSON.stringify(o));}catch(e){}}
+  function load(){try{var o=JSON.parse(localStorage.getItem('zm2'));if(!o)return false;L=o.L||'ar';basis=o.basis||'gold';code=o.code||'JOD';applyLang();if(o.basis==='silver'){document.getElementById('bGold').classList.remove('on');document.getElementById('bSilver').classList.add('on');}F.forEach(function(f){if(o[f]!=null)document.getElementById(f).value=o[f];});return true;}catch(e){return false;}}
+
+  // init
+  if(!load()){document.getElementById('price').value=CUR[code].gold;applyLang();}
+  else calc();
+</script>
+<script>
+  if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
+</script>
+</body>
+</html>
